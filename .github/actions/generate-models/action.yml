@@ -53,16 +53,25 @@ runs:
     - id: generate-models
       shell: bash
       working-directory: "${{ inputs.working_directory }}"
+      env:
+        INPUT_UV_GROUP: ${{ inputs.uv_group }}
+        INPUT_DBT_PROFILES_DIR: ${{ inputs.dbt_profiles_dir }}
+        INPUT_DBT_PROFILE: ${{ inputs.dbt_profile }}
+        INPUT_DBT_TARGET: ${{ inputs.dbt_target }}
+        INPUT_DBT_VARS_PATH: ${{ inputs.dbt_vars_path }}
+        INPUT_DBT_MODELS_DIR: ${{ inputs.dbt_models_dir }}
+        INPUT_DELETE_BEFORE: ${{ inputs.delete_before }}
+        INPUT_VERBOSE: ${{ inputs.verbose }}
       run: |
         uv_run_args=()
-        if [[ -n "${{ inputs.uv_group }}" ]]; then
-          uv_run_args+=("--group" "${{ inputs.uv_group }}")
+        if [[ -n "${INPUT_UV_GROUP}" ]]; then
+          uv_run_args+=("--group" "${INPUT_UV_GROUP}")
         fi
         uv run "${uv_run_args[@]}" bash "${{ github.action_path }}/generate_models.sh" \
-          --dbt-profiles-dir "${{ inputs.dbt_profiles_dir }}" \
-          --dbt-profile "${{ inputs.dbt_profile }}" \
-          --dbt-target "${{ inputs.dbt_target }}" \
-          --dbt-vars-path "${{ inputs.dbt_vars_path }}" \
-          --dbt-models-dir "${{ inputs.dbt_models_dir }}" \
-          --delete-before "${{ inputs.delete_before }}" \
-          --verbose "${{ inputs.verbose }}"
+          --dbt-profiles-dir "${INPUT_DBT_PROFILES_DIR}" \
+          --dbt-profile "${INPUT_DBT_PROFILE}" \
+          --dbt-target "${INPUT_DBT_TARGET}" \
+          --dbt-vars-path "${INPUT_DBT_VARS_PATH}" \
+          --dbt-models-dir "${INPUT_DBT_MODELS_DIR}" \
+          --delete-before "${INPUT_DELETE_BEFORE}" \
+          --verbose "${INPUT_VERBOSE}"
