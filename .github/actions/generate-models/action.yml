@@ -67,7 +67,7 @@ runs:
         if [[ -n "${INPUT_UV_GROUP}" ]]; then
           uv_run_args+=("--group" "${INPUT_UV_GROUP}")
         fi
-        uv run "${uv_run_args[@]}" bash "${{ github.action_path }}/generate_models.sh" \
+        uv run "${uv_run_args[@]}" bash "${GITHUB_ACTION_PATH}/generate_models.sh" \
           --dbt-profiles-dir "${INPUT_DBT_PROFILES_DIR}" \
           --dbt-profile "${INPUT_DBT_PROFILE}" \
           --dbt-target "${INPUT_DBT_TARGET}" \
