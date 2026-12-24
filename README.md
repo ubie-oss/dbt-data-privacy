@@ -46,7 +46,7 @@ codex --profile deep
 
 ## Requirements
 
-- dbt Core 1.10, 1.11, and 1.12 (`dbt-core` on PyPI)
+- dbt Core 1.11 and 1.12 (`dbt-core` on PyPI)
 - dbt v2 (the `dbt` package on PyPI, Python 3.11 or newer)
 
 ## Supported warehouses
